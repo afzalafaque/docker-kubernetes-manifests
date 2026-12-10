@@ -1,6 +1,6 @@
 # Afzal Web App (Docker image)
 
-This is an original, small static web page branded as **Afzal's DevOps Lab**. It uses an original image built from this repository rather than a prebuilt training application image. Nginx serves the page at `/java-web-app/` to keep the URL path familiar from the earlier lab exercise.
+This is an original, small static web page for  **Afzal DevOps Lab**. It uses an original image built from this repository and application image. Nginx serves the page at `/java-web-app/` to keep the URL path familiar from the earlier lab exercise.
 
 ## 1. Build the image
 
