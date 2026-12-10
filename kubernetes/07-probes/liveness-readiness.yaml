@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp-with-probes
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: webapp-with-probes
+  template:
+    metadata:
+      labels:
+        app: webapp-with-probes
+    spec:
+      containers:
+        - name: webapp
+          image: YOUR_REGISTRY/YOUR_APP:YOUR_TAG
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

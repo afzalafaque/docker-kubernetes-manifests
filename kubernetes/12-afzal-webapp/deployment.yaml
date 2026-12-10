@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: afzal-webapp
+  namespace: afzal-lab
+  labels:
+    app: afzal-webapp
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: afzal-webapp
+  template:
+    metadata:
+      labels:
+        app: afzal-webapp
+    spec:
+      containers:
+        - name: web
+          # Replace the placeholder with your actual Docker Hub username before applying.
+          image: docker.io/replace-with-your-dockerhub-username/afzal-webapp:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /java-web-app/
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /java-web-app/
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi

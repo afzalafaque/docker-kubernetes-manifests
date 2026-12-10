@@ -1,0 +1,25 @@
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+kubeconfig
+config
+admin.conf
+*.kubeconfig
+secret.yaml
+*-secret.yaml
+*-secrets.yaml
+
+# Build and tool output
+target/
+dist/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/

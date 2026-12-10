@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Afzal's personal Docker and Kubernetes learning lab.">
+  <title>Afzal | Cloud &amp; DevOps Lab</title>
+  <style>
+    :root { color-scheme: light; --ink: #172033; --muted: #5b6577; --accent: #2563eb; --panel: #ffffff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 55%, #eaf7f3 100%); display: grid; place-items: center; padding: 32px 18px; }
+    main { width: min(900px, 100%); background: var(--panel); border: 1px solid #dce4f0; border-radius: 24px; padding: clamp(28px, 6vw, 58px); box-shadow: 0 24px 70px rgba(24, 44, 82, .10); }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 16px 0 12px; font-size: clamp(2.2rem, 6vw, 4.1rem); line-height: 1.05; letter-spacing: -.045em; }
+    .lead { color: var(--muted); font-size: clamp(1rem, 2vw, 1.22rem); line-height: 1.7; max-width: 680px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 34px; }
+    .chips span { background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; padding: 9px 14px; border-radius: 999px; font-size: .9rem; font-weight: 650; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 20px; }
+    .card { border: 1px solid #e2e8f0; background: #fbfdff; border-radius: 16px; padding: 18px; }
+    .card strong { display: block; margin-bottom: 7px; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    footer { margin-top: 34px; padding-top: 20px; border-top: 1px solid #e8edf4; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Personal Learning Environment</div>
+    <h1>Welcome to Afzal's DevOps Lab</h1>
+    <p class="lead">A self-built demo application, packaged with Docker and deployed on a Kubernetes cluster. This page replaces the training institute's sample application with an image and content owned by this project.</p>
+    <div class="chips"><span>Docker</span><span>Kubernetes</span><span>Linux</span><span>Containerd</span><span>GitHub</span></div>
+    <section class="grid" aria-label="Lab components">
+      <article class="card"><strong>Containerized</strong><p>Served by an Nginx container built from this repository's Dockerfile.</p></article>
+      <article class="card"><strong>Orchestrated</strong><p>Designed to run as a Kubernetes Deployment with two replicas.</p></article>
+      <article class="card"><strong>Accessible</strong><p>Exposed through a Kubernetes NodePort service for local lab testing.</p></article>
+    </section>
+    <footer>Afzal Afaque · Docker &amp; Kubernetes Practice Lab</footer>
+  </main>
+</body>
+</html>
